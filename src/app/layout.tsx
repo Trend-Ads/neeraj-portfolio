@@ -1,15 +1,11 @@
-import type { Metadata } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: "Neeraj | Visual Designer",
-  description: "Neeraj's portfolio in brand identity, social media design, and digital design.",
+const dm = localFont({src:"./dm.woff2",weight:"400 700"});
+export const metadata = {
+  title: "Neeraj Sudheer — Founder & CEO of Trend-Ads",
+  description: "Personal branding, creative direction and digital marketing for founders and their businesses.",
 };
-
-export default function RootLayout({ children }: LayoutProps<"/">) {
-  return (
-    <html lang="en">
-      <body>{children}</body>
-    </html>
-  );
+export default function RootLayout({children}: {children: React.ReactNode}) {
+  return <html lang="en"><body className={dm.className}>{children}</body></html>;
 }
