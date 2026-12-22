@@ -1,0 +1,101 @@
+.statement { height:610svh; position:relative; }
+.statementPin {
+  --phase:0;
+  position:sticky;
+  top:0;
+  height:100svh;
+  overflow:clip;
+  isolation:isolate;
+  background:var(--ink);
+}
+.statementPin h2,.limeSheet {
+  position:absolute;
+  inset:0;
+  margin:0;
+  font:inherit;
+}
+.limeSheet {
+  background:var(--lime);
+  color:var(--ink);
+  clip-path:circle(var(--iris,0%) at center);
+}
+.typeGrid {
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding-top:38px;
+  font-size:min(6.25vw,15svh);
+  font-weight:700;
+  letter-spacing:-.075em;
+  line-height:1.05;
+}
+.typeLine { display:flex; justify-content:center; gap:.2em; }
+.typeWord {
+  color:inherit;
+  display:inline-flex;
+  white-space:pre;
+  overflow:clip;
+  padding:0 .075em .07em .04em;
+  margin:0 -.05em -.07em;
+}
+.typeWord span { color:inherit; display:inline-block; }
+.statementPin h2 .typeWord[data-accent=true] {color:var(--lime)}
+.typeWord:first-child,.typeWord:last-child {z-index:1}
+.pixels {pointer-events:none;position:absolute;inset:0;perspective:850px}
+.voxel {
+  position:absolute;
+  width:min(8vw,15svh);
+  aspect-ratio:1;
+  transform-style:preserve-3d;
+  transform:rotateZ(calc(var(--phase)*240deg - 35deg)) rotateY(calc(32deg - 65deg * var(--phase))) rotateX(25deg);
+  animation:bob 5s infinite ease-in-out;
+}
+.voxel i {
+  position:absolute;inset:0;
+  background:#494a40;
+  clip-path:var(--shape);
+}
+.voxel i:last-child {
+  background:linear-gradient(#1112 1px,transparent 1px),linear-gradient(90deg,#1112 1px,transparent 1px),linear-gradient(145deg,#fafde7,var(--lime) 60%);
+  background-size:7% 7%,7% 7%,cover;
+}
+.bolt {--shape:polygon(45% 0,90% 0,62% 39%,89% 39%,21% 100%,40% 56%,10% 56%)}
+.spark {--shape:polygon(50% 0,65% 35%,100% 50%,65% 65%,50% 100%,35% 65%,0 50%,35% 35%)}
+.arrow {--shape:polygon(0 0,95% 46%,58% 55%,82% 88%,66% 100%,41% 64%,19% 91%)}
+.voxel:nth-child(1){left:8%;top:calc(82% - var(--phase)*85%);opacity:clamp(0,4 - var(--phase)*6,1)}
+.voxel:nth-child(2){right:11%;top:calc(14% + var(--phase)*90%);animation-delay:-2s}
+.voxel:nth-child(3){left:12%;top:calc(146% - var(--phase)*104%);opacity:clamp(0,8 - var(--phase)*10,1)}
+.voxel:nth-child(4){right:9%;top:calc(104% - var(--phase)*117%);animation-delay:-3s}
+.pixels{opacity:clamp(0,10 - var(--phase)*11,1)}
+@media(max-width:700px) and (orientation:portrait) {
+  .statement{height:490svh}
+  .typeGrid{font-size:10vw}
+  .typeLine{flex-wrap:wrap;row-gap:0;width:94%;text-wrap:balance}
+  .voxel{width:13vw}
+  .pixels{opacity:clamp(0,8 - var(--phase)*10,.85)}
+}
+@media(prefers-reduced-motion:reduce),(scripting:none) {
+  .statement,.statementPin{height:auto}
+  .statementPin{padding:15vw 0;background:var(--ink)}
+  .statementPin h2,.typeGrid{position:static;padding:0}
+  .limeSheet,.pixels{display:none}
+  .typeWord,.typeWord span{transform:none!important;opacity:1!important}
+}
+
+.statementPin h2 {isolation:isolate}
+.limeSheet {mask-image:radial-gradient(circle farthest-corner, transparent calc(var(--hole,0%) * 1.42),black calc(var(--hole,0%) * 1.42 + 1px))}
+.typeLine {gap:.24em}
+.typeGrid {letter-spacing:-.064em}
+@media(max-width:700px) and (orientation:portrait) {
+  .typeGrid {flex-flow:row wrap;align-content:center;column-gap:.22em;padding-inline:3%;font-size:min(10.5vw,9svh)}
+  .typeLine {display:contents}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .typeGrid{font-size:min(6vw,13svh);padding-top:64px}
+}
+@media(prefers-reduced-motion:reduce){
+ .typeGrid{display:flex;height:auto}
+}

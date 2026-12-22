@@ -1,4 +1,5 @@
 "use client";
+import Statement from "./Statement";
 import Image from "next/image";
 import {useEffect, useRef, useState} from "react";
 
@@ -67,7 +68,7 @@ export default function Home(){
    <path id="curve" fill="none" d="M-100 98 q200 -114 400 0 t400 0 t400 0 t400 0 t400 0"/>
    <text><textPath href="#curve" startOffset="0%">{("PERSONAL BRANDING  ✳  DIGITAL MARKETING  ✳  CREATIVE DIRECTION  ✳  ").repeat(3)}<animate attributeName="startOffset" values="0%;-100%" dur="32s" repeatCount="indefinite"/></textPath></text>
   </svg>
-  <section className="manifesto"><h2>Your customers have questions. <span>✦</span> Your best content is often the answer you give them every day.</h2></section>
+  <Statement/>
   <section id="about" className="block split">
    <div className="deck">{photos.map((photo,i)=><Image key={photo} src={"/photos/"+photo+".jpg"} width={480} height={600} alt={i===0?"Neeraj in a black suit":""}/>)}</div>
    <div><small>01 / About me</small><h2>Hi, I’m<br/>Neeraj<span>.</span></h2><p>I’m a digital marketer, designer and the founder of Trend-Ads. I work with people who know their business inside out but find it harder to explain what makes it different.</p><p>My favorite place to start is a conversation with the founder. A decision you made, a mistake you fixed or a customer you helped can tell me more than a polished sales deck.</p></div>
@@ -89,3 +90,4 @@ export default function Home(){
  <div>© Neeraj Sudheer <a href="#top">Back to top ↑</a></div></footer>
  </>;
 }
+
